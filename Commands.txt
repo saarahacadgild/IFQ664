@@ -1,0 +1,131 @@
+Build
+bash
+
+
+gcc -O2 -Wall -Wextra -o exhaustive_text_reconstruction exhaustive_text_reconstruction.c
+Linux: works. It is the command you'd use on Linux anyway, and it's the one the marker would likely use. On your Mac, gcc is actually clang, so a Linux run is a real second check.
+
+2. Run the provided example
+bash
+
+
+./exhaustive_text_reconstruction input-test_example.txt
+Linux: works. The file name must match what you saved it as (Drive showed it as ___input-test_example.txt, with leading underscores).
+
+If you need to recreate the example:
+
+bash
+
+
+printf "a\nb\nc\nac\nab\nba\n" > input-test_example.txt
+Linux: works.
+
+3. Automated test suite
+bash
+
+
+bash run_tests.sh
+Linux: works. It's a bash script that builds the program and runs 8 tests, expecting Passed: 8   Failed: 0. If you edit the script on Windows, convert line endings with dos2unix run_tests.sh.
+
+4. Build the provided brute force and compare
+bash
+
+
+gcc -O2 -include stdbool.h -o brute-force_text_reconstruction brute-force_text_reconstruction.c
+Linux: works. The -include stdbool.h flag is supported by gcc and clang. On Linux with gcc, the original may compile without it, depending on the compiler version, but the flag does no harm.
+
+Test inputs:
+
+bash
+
+
+printf "ab\nbc\n" > t1.txt
+printf "ab\nbc\ncd\n" > t2.txt
+printf "ab\nba\n" > t3.txt
+Linux: works.
+
+Run both programs on t1:
+
+bash
+
+
+./brute-force_text_reconstruction t1.txt 2>&1 | head
+./exhaustive_text_reconstruction t1.txt
+Linux: works.
+
+Compare on t2 and t3:
+
+bash
+
+
+for f in t2 t3; do
+  echo "=== $f ==="
+  echo "-- brute force (stderr summary):"
+  ./brute-force_text_reconstruction $f.txt 2>&1 >/dev/null | tail -1
+  echo "-- mine:"
+  ./exhaustive_text_reconstruction $f.txt
+done
+Linux: works. The odd characters you saw (^[, ^R) come from the brute force's raw byte output, so you may see similar noise on Linux. To avoid it, you can pipe through cat -v.
+
+5. Scaling test (random fragments)
+bash
+
+
+for N in 4 6 8 9 10 11 12; do
+  awk -v n=$N 'BEGIN{srand(2026); split("a b c",ab," ");
+    for(i=0;i<n;i++){s="";for(k=0;k<6;k++)s=s ab[int(rand()*3)+1];print s}}' > scale_$N.txt
+  echo "=== N=$N ==="
+  ( time ./exhaustive_text_reconstruction scale_$N.txt > /dev/null ) 2>&1 | grep -E "Read|Found|real"
+done
+Linux: works, and will print the real line. On your Mac, your shell's time format hid real, which is why it was missing from your output. On Linux with bash it prints real 0m0.765s.
+
+One caution: the random data comes from awk's srand(2026) generator. Mac awk and Linux awk (often mawk or gawk) use different random number generators, so the generated scale_N.txt files will differ on Linux. That means different minimum sizes, node counts and times. The method is the same, but your report's numbers only match the files you generated on the Mac. Keep those scale_*.txt files and copy them to Linux if you want identical results, or regenerate everything on one machine and report that machine's numbers.*_
+
+6. Timing
+bash
+
+
+time ./exhaustive_text_reconstruction scale_10.txt > /dev/null 2>&1
+time ./exhaustive_text_reconstruction scale_11.txt > /dev/null 2>&1
+time ./exhaustive_text_reconstruction scale_12.txt > /dev/null 2>&1
+Linux: works under bash, and prints real, user and sys lines. On your Mac (zsh), it printed a single-line summary instead. The python3 timing loop I suggested also works on Linux if Python 3 is installed, but time is simpler there.
+
+Bear in mind that timings depend on the hardware. Your Mac and a Linux machine will give different times, so say which machine you used in the report.
+
+7. Other input shapes
+Overlapping text:
+
+bash
+
+
+printf "the quick br\nquick brown f\nbrown fox jum\nfox jumps ov\njumps over t\nover the la\nthe lazy dog\n" > text_fragments.txt
+./exhaustive_text_reconstruction text_fragments.txt
+Linux: works. Output should be the quick brown fox jumps over the lazy dog, 2,132 nodes.
+
+No-overlap worst case:
+
+bash
+
+
+printf "aaaa\nbbbb\ncccc\ndddd\neeee\nffff\ngggg\nhhhh\n" > no_overlap.txt
+time ./exhaustive_text_reconstruction no_overlap.txt > /dev/null
+Linux: works. Expect 40,320 solutions, size 32 and 109,601 nodes. These counts depend only on the input, so they will be identical on any machine.
+
+8. Extra checks worth adding
+Stdin mode (a feature of the program):
+
+bash
+
+
+printf "ab\nbc\n" | ./exhaustive_text_reconstruction -
+Linux: works.
+
+Missing-file error handling:
+
+bash
+
+
+./exhaustive_text_reconstruction does_not_exist.txt; echo "exit code: $?"
+Linux: works. It should print the error message and a non-zero exit code.
+
+Summary of Linux compatibility
