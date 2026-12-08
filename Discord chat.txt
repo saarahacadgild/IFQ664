@@ -1,0 +1,181 @@
+Hey Joseph
+Any ideas or suggestions on how can we divide the tasks?
+jkhalil83 — 11/19/26, 10:30 PM
+I was gonna take some time this weekend after ive finally finished this god awful
+assignment
+to really look at the assignment and see how we could tackle it
+i've looked at some of the starter code but i'd have to refresh my memory and look at the sorting algorithms again
+generally i'm more confident with setting up the report but i dont know where you're at with that
+Leo — 11/19/26, 10:34 PM
+yeah sorry, I forgot you mentioned in the other chat,  you are busy this week with the other assignment
+I'm also trying to recap the algorithms DSA unit 1
+jkhalil83 — 11/19/26, 10:36 PM
+i'm hoping the three weeks we've got left should be enough time
+Leo — 11/19/26, 10:37 PM
+looks like it is a long assignment 35/40 hours
+is it per person?
+jkhalil83 — 11/19/26, 10:38 PM
+guessing so
+so roughly 12 hours per week
+which sounds manageable-ish
+Leo — 11/19/26, 10:39 PM
+Actually it says 30-45 hours
+yup
+jkhalil83 — 11/19/26, 10:40 PM
+also i just got that notification, you wanted to meet sunday this week
+any chance that closer to the deadline we were able to meet more than once a week? depending on how things go
+Leo — 11/19/26, 10:44 PM
+I suggested Sunday, but I'm open to other days also
+Leo — 11/19/26, 10:44 PM
+Yes!
+Leo — 11/19/26, 10:58 PM
+https://www.youtube.com/watch?v=QykgNu0vdos&list=PL2mpR0RYFQsBiCWVJSvVAO3OJ2t7DzoHA&index=46
+YouTube
+Ben Langmead
+ADS1: The shortest common superstring problem
+Image
+jkhalil83 — 11/22/26, 10:44 AM
+Hey @Leo just checking we are all set for the meeting today?
+Leo — 11/22/26, 10:53 AM
+Hey @jkhalil83 , no one has said anything in the Canvas chat yet. Maybe just confirm your attendance there so the others can see it.
+
+I think we should go ahead with the session anyway, even if no one else joins, so we can agree on the algorithm/strategy we've chosen and divide up the work. We could potentially split it between coding and the report.
+
+What do you think?
+
+Cheers
+jkhalil83 — 11/22/26, 11:05 AM
+Yep that sounds great, I'm away from my set up right now but I'll respond on canvas as well when I return home
+Leo — 11/22/26, 5:26 PM
+Image
+Image
+I think we can approach the assignment problem with those 2 algorithms
+greedy is more efficient but dosn't always output the optimum solution
+Exhaustive will give the optimum string but often not  very efficient to run
+jkhalil83 — 11/22/26, 5:36 PM
+oh btw if you wanna drop your github ill invite you to the repo now and the sharepoint
+https://onedrive.live.com/personal/2567c3d4c7899267/_layouts/15/doc.aspx?sourcedoc={c19fc3e3-ff3a-4dea-9e79-2c6e27afaed3}&action=edit
+OneDrive
+Sign in to your OneDrive cloud storage and Office Online.
+this is the sharepoint we'll use for the report as well
+just a title but i'll put together some structure to it to make it easy to work at
+Leo — 11/22/26, 5:50 PM
+Cool, thanks
+github LeonardoAnalytics
+Leo — 11/22/26, 6:00 PM
+I couldn't find the file
+this is my email: n11414774@qut.edu.au
+Saarah — 11/24/26, 8:23 PM
+Hi Joseph and Leo
+jkhalil83 — 11/24/26, 8:25 PM
+hey @Saarah glad you could make it. Right now its still early stages, we've set up a sharepoint for the report although its still just the title i'll add a basic structure to it later tonight. Leonardo is working on getting the two search algorithms we discussed using as part of our project up and running. Have a look later tonight at the report and maybe see if you can get the brute force algorithm thats in the assignment specs running on your computer and you can decide what you want to work towards over the next week
+oh also if you want to drop your github i can add you the repository
+Saarah — 11/24/26, 8:30 PM
+Thank you  Joseph. Yes it’s saarahacadgild 
+Leo — 11/26/26, 11:45 AM
+Hi @Saarah , when you get a chance, please see if you agree on using those 2 algorithms in our approach to solve the problem. Thanks
+Saarah — 11/26/26, 11:45 AM
+Sure @Leo
+Leo — 11/27/26, 8:49 PM
+Hey @Saarah , please let us know once you have a position on the algorithm choice. In case we need to change it, we haven't started working on the reporting/coding yet. Are you more keen on doing the coding or the reporting part?
+
+Hey @jkhalil83 , I think we can reassess the task division, as it was split 50/50, but now we're going to divide it in 3. 
+
+Cheers!
+Saarah — 11/27/26, 9:03 PM
+I will work on the coding part
+Leo — 11/28/26, 8:16 AM
+Good morning @Saarah @jkhalil83 , if we continue with this current algorithm choice....are you guys ok with this task division?
+Part A: Code
+Leo: greedy algorithm in C
+Saarah: exhaustive search in C
+
+Part B: Report
+Leo (greedy) and Saarah (exhaustive): pseudo-code, implementation description, Reflections
+Joseph: Introduction, strategy overview, complexity analysis, correctness and optimality, empirical evaluation, comparison of results, limitations and improvements, Reflections, references, final edit
+
+Part C: Contribution form
+Everyone 
+
+I'll hold off on my part until we have everyone's approval 
+Cheers
+jkhalil83 — 11/28/26, 8:27 PM
+im good with all of this
+also just checked the discussion board, I won't be available tommorow as I have a work gathering i'll be tied up at all day. Happy to keep working on the report throughout the week however
+Leo — 11/28/26, 8:36 PM
+all good mate, thanks for the update. I thought to set up a call just in case if we couldn't finish dividing up the tasks here 
+Saarah — 11/29/26, 9:21 PM
+Hi was there a call set up today ? @Leo
+I’m okay with my part
+Leo — 11/29/26, 9:26 PM
+There wasn't
+Leo — 11/29/26, 9:26 PM
+Ok, cool
+jkhalil83 — 12/4/26, 10:41 AM
+Hey @everyone just wanted to check how you guys are tracking. I'm planning to work on a decent chunk of the report over the weekend and wanted to see how your implementations were going so I can get some results to discuss in the report
+Leo — 12/4/26, 1:48 PM
+I’ll work on it over the weekend. No results to share yet.
+Leo — 12/5/26, 6:04 PM
+Greedy algorithm...how it works: it removes duplicate fragments and any fragment contained in another, then keeps joining the pair of fragments with the biggest overlap until nothing more can be joined.
+
+Results:
+It always produces a valid text that contains every fragment
+It finds the shortest possible text most of the time, but not always
+It is very fast, even with hundreds of fragments
+It can miss the best answer when several pairs tie on overlap: it picks one, and since greedy never undoes a choice, that pick can block a better ordering
+
+So it is a good trade off against exhaustive search: much faster, with results that are usually optimal but not guaranteed
+Leo — 12/5/26, 6:47 PM
+pseudo code: read all the pieces of text
+remove pieces that are repeated, or fully inside another piece
+
+for each pair of pieces (A,B):
+  count the most letters at the end of A that match the start of B
+
+repeat
+    find the pair (A, B) with the biggest match (at least 1 letter)
+       
+A must not already have a piece after it
+B must not already have a piece before it
+joining them must not make a loop
+if several pairs tie, take the first one found
+
+    if there is no such pair: stop
+    put B right after A
+
+
+write out each chain of joined pieces one after the other
+(don't repeat the matching letters)
+print result
+Leo — 12/5/26, 7:09 PM
+When comparing both algorithms, take in consideration... the greedy algorithm does't guarantee the shortest possible string, but the exhaustive algorithm explores all possible combinations to find the optimal solution
+jkhalil83 — 12/5/26, 8:53 PM
+awesome thanks for that
+i havent checked the repo yet but when you can, see if you can commit what you've done so far and i can talk through it in the pseudocode section
+Leo — 12/6/26, 3:58 PM
+hey @jkhalil83  I just noticed your repo is public, can you make it private as is is for the assignment? Thanks
+Hey @Saarah how are you going with your work? Thanks
+jkhalil83 — 12/6/26, 3:59 PM
+yeah sure i can adjust that
+jkhalil83 — 12/6/26, 5:13 PM
+btw did we want to do another meeting sometime soon just to catch up on where everyone's at?
+mb around tuesday if you guys are free
+Leo — 12/6/26, 5:17 PM
+Tue I’m available before 8am, 12-1pm and after 8pm
+jkhalil83 — 12/6/26, 5:17 PM
+k im home all day so pick a time you're comfortable with
+Leo — 12/6/26, 5:18 PM
+Let's see what works best for Saarah
+I would pick 8pm
+Saarah — Yesterday at 7:34 AM
+8pm would be fine
+Saarah — Yesterday at 6:21 PM
+Hi all , can you please apply for 48 hour extension on canvas I think I will be needing more time to complete the assignment
+?
+Saarah — Yesterday at 9:49 PM
+@leo I just started with the code implementation and report stuff will discuss it tomorrow by 8pm over the meeting
+Leo — Yesterday at 9:50 PM
+Sounds good
+Saarah — 2:47 PM
+Hi all I cannot find how to install software to write c program
+Sorry got it
