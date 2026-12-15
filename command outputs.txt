@@ -1,0 +1,205 @@
+wsl: Failed to start the systemd user session for 'saarah'. See journalctl for more details.
+saarah@DESKTOP-VE8C60L:~$ uname -s
+Linux
+saarah@DESKTOP-VE8C60L:~$ gcc --version
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+saarah@DESKTOP-VE8C60L:~$ pwd
+/home/saarah
+saarah@DESKTOP-VE8C60L:~$ ls
+text_reconstruction
+saarah@DESKTOP-VE8C60L:~$ cd text_reconstruction/
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ ls
+brute-force_text_reconstruction                    no_overlap.txt                t3.txt
+brute-force_text_reconstruction.c                  run_tests.sh                  test_blank_lines.txt
+brute-force_text_reconstruction.c:Zone.Identifier  run_tests.sh:Zone.Identifier  test_chain.txt
+brute-force_text_reconstruction:Zone.Identifier    scale_10.txt                  test_contained.txt
+exhaustive_text_reconstruction                     scale_11.txt                  test_duplicates.txt
+exhaustive_text_reconstruction.c                   scale_12.txt                  test_provided_example.txt
+exhaustive_text_reconstruction.c:Zone.Identifier   scale_4.txt                   test_single_fragment.txt
+exhaustive_text_reconstruction:Zone.Identifier     scale_6.txt                   test_two_way_tie.txt
+input-test_example.txt                             scale_8.txt                   test_windows_endings.txt
+input-test_example.txt:Zone.Identifier             scale_9.txt                   text_fragments.txt
+make_scaling_inputs.sh                             t1.txt
+make_scaling_inputs.sh:Zone.Identifier             t2.txt
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ for f in scale_4 scale_6 scale_8 scale_9 scale_10 scale_11 scale 12 no_overlap; do echo "== $f =="
+for r in 1 2 3 4 5; do start=$(date +%s.%N)
+./exhaustive_text_reconstruction $f.txt > /dev/null 2>&1
+end=$(date +%s.%N)
+echo "$end - $start" | bc
+done
+done
+== scale_4 ==
+.023859888
+.007048570
+.006277997
+.005620971
+.007418864
+== scale_6 ==
+.008098641
+.006118677
+.006818518
+.006011427
+.005442371
+== scale_8 ==
+.007715475
+.006494274
+.007926805
+.008127559
+.007140086
+== scale_9 ==
+.015323243
+.013670017
+.013795012
+.012981272
+.013778791
+== scale_10 ==
+.072455755
+.060440708
+.058095593
+.061622384
+.059412824
+== scale_11 ==
+.393472981
+.368216659
+.364371527
+.381036485
+.376641116
+== scale ==
+.019473333
+.007329012
+.007792881
+.006208041
+.006852766
+== 12 ==
+.006212874
+.006671041
+.006888742
+.006074703
+.005932750
+== no_overlap ==
+2.475585635
+2.320421550
+2.402575108
+2.386986338
+2.418567183
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ gcc --version
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ lscpu
+Architecture:             x86_64
+  CPU op-mode(s):         32-bit, 64-bit
+  Address sizes:          39 bits physical, 48 bits virtual
+  Byte Order:             Little Endian
+CPU(s):                   8
+  On-line CPU(s) list:    0-7
+Vendor ID:                GenuineIntel
+  Model name:             11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz
+    CPU family:           6
+    Model:                140
+    Thread(s) per core:   2
+    Core(s) per socket:   4
+    Socket(s):            1
+    Stepping:             1
+    BogoMIPS:             3609.59
+    Flags:                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht sys
+                          call nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid
+                          tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_ti
+                          mer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_s
+                          hadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap
+                           avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves vnmi avx512vbm
+                          i umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b
+                           fsrm avx512_vp2intersect md_clear flush_l1d arch_capabilities
+Virtualization features:
+  Virtualization:         VT-x
+  Hypervisor vendor:      Microsoft
+  Virtualization type:    full
+Caches (sum of all):
+  L1d:                    192 KiB (4 instances)
+  L1i:                    128 KiB (4 instances)
+  L2:                     5 MiB (4 instances)
+  L3:                     12 MiB (1 instance)
+NUMA:
+  NUMA node(s):           1
+  NUMA node0 CPU(s):      0-7
+Vulnerabilities:
+  Gather data sampling:   Not affected
+  Itlb multihit:          Not affected
+  L1tf:                   Not affected
+  Mds:                    Not affected
+  Meltdown:               Not affected
+  Mmio stale data:        Not affected
+  Reg file data sampling: Not affected
+  Retbleed:               Mitigation; Enhanced IBRS
+  Spec rstack overflow:   Not affected
+  Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl
+  Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+  Spectre v2:             Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI SW loop,
+                           KVM SW loop
+  Srbds:                  Not affected
+  Tsx async abort:        Not affected
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       990Mi       6.5Gi       4.4Mi       290Mi       6.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ uname -r
+6.6.87.2-microsoft-standard-WSL2
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ uname -a
+Linux DESKTOP-VE8C60L 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 GNU/Linux
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ cd ~/text_reconstruction
+bash benchmark.sh
+bash: benchmark.sh: No such file or directory
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ ls
+brute-force_text_reconstruction                    no_overlap.txt                t3.txt
+brute-force_text_reconstruction.c                  run_tests.sh                  test_blank_lines.txt
+brute-force_text_reconstruction.c:Zone.Identifier  run_tests.sh:Zone.Identifier  test_chain.txt
+brute-force_text_reconstruction:Zone.Identifier    scale_10.txt                  test_contained.txt
+exhaustive_text_reconstruction                     scale_11.txt                  test_duplicates.txt
+exhaustive_text_reconstruction.c                   scale_12.txt                  test_provided_example.txt
+exhaustive_text_reconstruction.c:Zone.Identifier   scale_4.txt                   test_single_fragment.txt
+exhaustive_text_reconstruction:Zone.Identifier     scale_6.txt                   test_two_way_tie.txt
+input-test_example.txt                             scale_8.txt                   test_windows_endings.txt
+input-test_example.txt:Zone.Identifier             scale_9.txt                   text_fragments.txt
+make_scaling_inputs.sh                             t1.txt
+make_scaling_inputs.sh:Zone.Identifier             t2.txt
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ bash benchmark.sh
+bash: benchmark.sh: No such file or directory
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ cd ~/text_reconstruction
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ bash benchmark.sh
+bash: benchmark.sh: No such file or directory
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ gcc -O2 -Wall -Wextra -o exhaustive_text_reconstruction exhaustive_text_reconstruction.c
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ nano benchmark.sh
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ ls -l benchmark.sh
+-rw-r--r-- 1 saarah saarah 1106 Dec 15 18:22 benchmark.sh
+saarah@DESKTOP-VE8C60L:~/text_reconstruction$ bash benchmark.sh
+Input file                Average time (s)
+---------------------------------------------
+scale_4.txt                      0.019087
+scale_6.txt                      0.011281
+scale_8.txt                      0.019952
+scale_9.txt                      0.038194
+scale_10.txt                     0.071246
+scale_11.txt                     0.370914
+scale_12.txt                     3.212237
+text_fragments.txt               0.017330
+no_overlap.txt                   2.285692
