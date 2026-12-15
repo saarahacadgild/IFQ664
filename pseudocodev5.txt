@@ -1,0 +1,102 @@
+ALGORITHM GreedySCS(F[0..n − 1])
+//Builds a short text that contains every fragment (greedy method)
+//Input: An array F[0..n − 1] of text fragments, where L[i] is the
+//       number of characters in F[i]
+//Output: A string T[0..t − 1] that contains every fragment of F
+
+if n = 0 return the empty string
+
+// sort fragments by length (bubble sort)
+sort F (and L with it) by decreasing length, breaking ties alphabetically
+
+// remove duplicates and fragments already inside others
+m ← 0
+for i ← 0 to n − 1 do
+    if F[i] is not a substring of any of F[0..m − 1]
+        F[m] ← F[i]
+        L[m] ← L[i]
+        m ← m + 1
+
+// get overlaps
+for i ← 0 to m − 1 do
+    for j ← 0 to m − 1 do
+        if i = j
+            O[i, j] ← 0
+        else
+            O[i, j] ← Overlap(i, j)
+
+// greedy step: join the pair with the biggest overlap allowed right now
+// (a locally best choice, so T may not be the shortest possible text)
+for i ← 0 to m − 1 do
+    next[i] ← −1
+    prev[i] ← −1
+
+done ← false
+while not done do
+    best ← 0
+    bi ← −1
+    bj ← −1
+
+    for i ← 0 to m − 1 do
+        if next[i] = −1
+            for j ← 0 to m − 1 do
+                if j ≠ i and prev[j] = −1 and O[i, j] > best
+                    if ChainEnd(j, next) ≠ i  // avoid cycle
+                        best ← O[i, j]
+                        bi ← i
+                        bj ← j
+
+    if bi = −1
+        done ← true
+    else
+        next[bi] ← bj
+        prev[bj] ← bi
+
+// build the result
+pos ← 0
+for s ← 0 to m − 1 do
+    if prev[s] = −1               // s starts a chain
+        x ← s
+        last ← −1
+
+        while x ≠ −1 do
+            if last = −1
+                skip ← 0
+            else
+                skip ← O[last, x]
+
+            for p ← skip to L[x] − 1 do
+                T[pos] ← F[x][p]
+                pos ← pos + 1
+
+            last ← x
+            x ← next[x]
+
+t ← pos
+return T[0..t − 1]
+
+
+ALGORITHM Overlap(a, b)
+//Finds how many characters at the end of F[a] match the start of F[b]
+//Input: Indices a and b of two fragments in F
+//Output: The size k of the largest such overlap, or 0 if there is none
+
+for k ← min(L[a], L[b]) − 1 downto 1 do
+    j ← 0
+    while j < k and F[a][L[a] − k + j] = F[b][j] do
+        j ← j + 1
+    if j = k
+        return k
+
+return 0
+
+
+ALGORITHM ChainEnd(x, next[0..m − 1])
+//Finds the last fragment of the chain that starts at x
+//Input: A fragment index x and the array next of links
+//Output: The index of the last fragment in the chain
+
+while next[x] ≠ −1 do
+    x ← next[x]
+
+return x
